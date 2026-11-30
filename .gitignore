@@ -1,0 +1,8 @@
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+*.dsn
+*.ses
+*_2d_view.*
+_autosave-*
