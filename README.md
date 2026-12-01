@@ -75,6 +75,11 @@ draws about 20 mA on average and up to about 65 mA during Wi-Fi bursts.
 U3 (the XIAO) is not in the BOM. Solder it on with header pins or by its castellated edge.
 Every BOM part is an LCSC stock part, so the board can also be ordered bare and hand-assembled.
 
+## Housing
+
+`enclosure/` has a two-part 3D-printed housing (lid and base) held by two LCSC tapping screws. See
+[enclosure/README.md](enclosure/README.md).
+
 ## Files
 
 - `systemair-rs485.kicad_pro`: KiCad 10 project. Schematic PDF in `docs/`.
