@@ -38,6 +38,7 @@ J3 (3.5 mm screw terminal): A, B, 0V, 24V, as printed on the board.
 | TX (to transceiver DI) | D3 | GPIO5 | GPIO21 | GPIO4 |
 | DE/RE | D4 | GPIO6 | GPIO22 | GPIO5 |
 | RX (from transceiver RO) | D5 | GPIO7 | GPIO23 | GPIO6 |
+| Status LED (WS2812B, optional) | D10 | GPIO10 | GPIO18 | GPIO9 |
 
 ```yaml
 uart:
@@ -49,6 +50,14 @@ uart:
 systemair:
   uart_id: uart_bus
   flow_control_pin: GPIO6
+
+light:                     # optional status LED (D3)
+  - platform: esp32_rmt_led_strip
+    rgb_order: GRB
+    pin: GPIO10
+    num_leds: 1
+    chipset: WS2812
+    name: Status LED
 ```
 
 (ESP32-C3 pin numbers shown.)
@@ -63,11 +72,14 @@ systemair:
   DE/RE are held low during boot (receive only).
 - Termination: 120 Ω, enabled by bridging the TERM solder jumper. Only do this at a bus end. Bias resistors
   R6/R7 are not fitted by default. Neither the termination nor the bias resistors survive 24 V on A/B.
+- Optional WS2812B status LED (D3, with C9) on D10. Leave both off if you don't want it. It runs from 3.3 V, below
+  its 3.5 V minimum: it works, but blue and white come out dimmer.
 - Test points: VIN, 3V3, GND, A, B, TX, DE, RX.
 - Two M2.5 mounting holes.
 
 The unit's 24 V output is rated 200 mA in total, shared with the control panel and SAVE CONNECT. This board
-draws about 20 mA on average and up to about 65 mA during Wi-Fi bursts.
+draws about 20 mA on average and up to about 65 mA during Wi-Fi bursts. The optional LED adds up to about
+40 mA at full white (on the 3.3 V side, so less from the 24 V).
 
 ## Ordering
 

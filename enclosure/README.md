@@ -18,6 +18,8 @@ A two-part 3D-printed housing, 52.6 × 56.5 × 17.5 mm.
 - **Base** (`systemair-rs485-base.stl`): a plate that drops inside the lid walls, with bosses under the mounting holes
   and counterbores for the screw heads underneath.
 
+The lid has no window for the optional status LED: print the lid in a translucent filament if you want to see it.
+
 ## Printing
 
 The STL files are ready to slice: oriented for printing, centred, on the bed. The lid is upside down (ceiling on the
